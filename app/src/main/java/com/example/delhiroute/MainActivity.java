@@ -49,7 +49,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         setTitle("Delhi Route Finder");
 
-        Configuration cfg = Configuration.getInstance();
+        org.osmdroid.config.IConfigurationProvider cfg = Configuration.getInstance();
         cfg.setUserAgentValue(getPackageName());
         File base = new File(getCacheDir(), "osmdroid");
         cfg.setOsmdroidBasePath(base);
