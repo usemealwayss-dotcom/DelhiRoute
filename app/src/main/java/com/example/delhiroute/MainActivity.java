@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
         setTitle("Delhi Route Finder");
 
         org.osmdroid.config.IConfigurationProvider cfg = Configuration.getInstance();
-        cfg.setUserAgentValue(getPackageName());
+        cfg.setUserAgentValue("DelhiRouteFinder/1.0 (+https://github.com/usemealwayss-dotcom/DelhiRoute)");
         File base = new File(getCacheDir(), "osmdroid");
         cfg.setOsmdroidBasePath(base);
         cfg.setOsmdroidTileCache(new File(base, "tiles"));
@@ -76,10 +76,25 @@ public class MainActivity extends Activity {
         result.setPadding(0, pad / 2, 0, pad / 2);
 
         map = new MapView(this);
-        map.setTileSource(TileSourceFactory.MAPNIK);
+
+        map.setTileSource(
+            new org.osmdroid.tileprovider.tilesource.XYTileSource(
+                "OpenStreetMap",
+                0, 19, 256, ".png",
+                new String[]{"https://tile.openstreetmap.org/"},
+                "© OpenStreetMap contributors"
+            )
+        );
+
+        map.getOverlays().add(
+            new org.osmdroid.views.overlay.CopyrightOverlay(this)
+        );
+
         map.setMultiTouchControls(true);
         map.getController().setZoom(11.0);
-        map.getController().setCenter(new GeoPoint(DELHI_LAT, DELHI_LON));
+        map.getController().setCenter(
+            new GeoPoint(DELHI_LAT, DELHI_LON)
+        );
 
         root.addView(srcInput);
         root.addView(dstInput);
@@ -134,6 +149,9 @@ public class MainActivity extends Activity {
             result.setText(text);
             if (a == null) return;
             map.getOverlays().clear();
+            map.getOverlays().add(
+                new org.osmdroid.views.overlay.CopyrightOverlay(this)
+            );
             Polyline line = new Polyline();
             line.setPoints(path);
             line.getOutlinePaint().setColor(Color.BLUE);
